@@ -1,0 +1,91 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Student Dataset
+
+data = {
+    "Name": ["Arun", "Bala", "Charan", "Divya", "Esha",
+             "Kiran", "Manoj", "Priya", "Rahul", "Sneha"],
+
+    "Python": [85, 65, 90, 75, 95, 55, 70, 88, 60, 92],
+
+    "Maths": [80, 70, 95, 65, 90, 60, 75, 85, 55, 98],
+
+    "Data Science": [90, 60, 88, 70, 96, 58, 72, 92, 65, 94]
+}
+
+df = pd.DataFrame(data)
+
+print("STUDENT PERFORMANCE ANALYSIS")
+print("-----------------------------")
+
+# Display Dataset
+
+print("\nStudent Dataset:")
+print(df)
+
+# Calculate Average
+
+df["Average"] = df[["Python", "Maths", "Data Science"]].mean(axis=1)
+
+print("\nStudent Average Marks:")
+print(df[["Name", "Average"]])
+
+# Find Topper
+
+topper = df.loc[df["Average"].idxmax()]
+
+print("\nTopper:")
+print("Name:", topper["Name"])
+print("Average:", round(topper["Average"], 2))
+
+# Find Subject Averages
+
+print("\nSubject Average:")
+
+print("Python:", df["Python"].mean())
+print("Maths:", df["Maths"].mean())
+print("Data Science:", df["Data Science"].mean())
+
+# Assign Results
+
+def result(avg):
+    if avg >= 90:
+        return "Excellent"
+    elif avg >= 75:
+        return "Good"
+    elif avg >= 50:
+        return "Average"
+    else:
+        return "Needs Improvement"
+
+df["Performance"] = df["Average"].apply(result)
+
+print("\nPerformance Report:")
+print(df[["Name", "Average", "Performance"]])
+
+# Create Bar Chart
+
+plt.figure(figsize=(10, 5))
+
+plt.bar(df["Name"], df["Average"])
+
+plt.xlabel("Student Name")
+plt.ylabel("Average Marks")
+plt.title("Student Performance Analysis")
+
+plt.xticks(rotation=45)
+
+plt.tight_layout()
+
+plt.savefig("student_performance.png")
+
+plt.show()
+
+# Save Results
+
+df.to_csv("student_results.csv", index=False)
+
+print("\nAnalysis Completed Successfully!")
+print("Results saved in CSV file.")
